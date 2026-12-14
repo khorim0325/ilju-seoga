@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14362e">
+<title>일주서가 · 생일로 찾는 나의 일주</title>
+<meta name="description" content="양력 생일을 넣고 태어난 날의 일주와 오행을 확인하세요. 결과 링크에는 생년월일이 들어가지 않습니다.">
+<style>
+:root{color-scheme:light;font:16px/1.65 'Malgun Gothic',system-ui,sans-serif;color:#142f27;background:#f4f0e6}
+*{box-sizing:border-box}body{margin:0}main,footer{max-width:56rem;margin:auto;padding:1.5rem}header{border-bottom:1px solid #8b998b;display:flex;align-items:center;justify-content:space-between;font-size:1rem;padding:.5rem 0}
+h1,h2,.han{font-family:'Nanum Myeongjo','Batang',serif}h1{font-size:clamp(2.35rem,7vw,4.8rem);line-height:1.13;letter-spacing:-.08em;margin:2.3rem 0 1rem}
+p{margin:.5rem 0 1rem}form{margin:1.8rem 0}label{display:block;font-weight:700;margin-bottom:.4rem}.fields{display:flex;gap:.6rem;flex-wrap:wrap}input,button{font:inherit;min-height:3rem;border-radius:.35rem;padding:.55rem 1rem}input{background:white;border:1px solid #727b70;color:#18372b}button{cursor:pointer;font-weight:700;background:#14362e;color:white;border:1px solid #14362e}button.secondary{background:transparent;color:#14362e}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #b94828;outline-offset:4px}
+.card{display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,4vw,2.5rem);align-items:center;background:#14362e;color:#fff8e8;padding:clamp(1.3rem,4vw,2.8rem);border-radius:.5rem}.card[hidden]{display:none}.han{font-size:clamp(3.9rem,10vw,6.5rem);line-height:1.1;letter-spacing:.02em;writing-mode:vertical-rl;border:1px solid #b5bb96;padding:.2em .12em}.card h2{font-size:clamp(1.8rem,5vw,2.9rem);line-height:1.15;margin:.4rem 0 .65rem}.card p{margin:.4rem 0}.caption,footer,details{font-size:.9rem}.caption{color:#485e52}.card small{color:#d2dbc1;font-size:.9rem}.actions{margin:1rem 0}details{margin-top:2rem;border-top:1px solid #aab2a3;padding:1rem 0}summary{font-weight:700;cursor:pointer}footer a,details a{color:#175145}footer{padding-top:0}#feedback{color:#3d5145} @media(max-width:360px){.fields>*{width:100%}.card{grid-template-columns:1fr}.han{writing-mode:horizontal-tb;width:max-content}}
+</style>
+<main>
+<header><strong>일주서가</strong><span>日柱書架</span></header>
+<h1>태어난 날의 두 글자</h1>
+<p>양력 생일로 나의 일주를 찾아보세요. 카드를 열면 두 글자의 뜻과 오늘 생각해 볼 질문이 나옵니다.</p>
+<form id="lookup"><label for="birth">양력 생년월일</label><div class="fields"><input type="date" id="birth" min="1900-01-01" max="2099-12-31" required><button>내 일주 열기</button><button class="secondary" id="today" type="button">오늘의 카드</button></div><p class="caption">입력한 날짜는 이 기기에서만 계산합니다.</p></form>
+<section id="card" class="card" aria-live="polite" hidden><div class="han" id="han" aria-hidden="true"></div><div><small id="number"></small><h2 id="dayname"></h2><p id="elements"></p><p id="question"></p></div></section>
+<div class="actions" id="actions" hidden><button type="button" class="secondary" id="share">카드 공유하기</button></div>
+<p id="feedback" role="status"></p>
+<details><summary>어떻게 계산하나요?</summary><p>사주는 태어난 해·달·날·시의 네 기둥을 살핍니다. 여기서는 그중 태어난 날에 해당하는 일주를 구합니다. 한국 달력의 양력 날짜와 자정 경계를 쓰고, 갑자부터 계해까지 60일을 한 주기로 셉니다. 밤 11시에 날짜를 바꾸는 해석이나 출생지 시차 보정은 적용하지 않습니다. 카드의 질문은 오행 상징에서 착안한 창작 문장입니다.</p><a href="https://astro.kasi.re.kr/kor/life/pageView/5">한국천문연구원 월별 음양력</a> · <a href="https://encykorea.aks.ac.kr/Article/E0025957">한국민족문화대백과사전 사주</a></details>
+</main>
+<script>
+'use strict';
+const stems=Array.from('갑을병정무기경신임계'), branches=Array.from('자축인묘진사오미신유술해');
+const stemHanja=Array.from('甲乙丙丁戊己庚辛壬癸'),branchHanja=Array.from('子丑寅卯辰巳午未申酉戌亥');
+const stemElements=['목','목','화','화','토','토','금','금','수','수'],branchElements=['수','토','목','목','토','화','화','토','금','금','토','수'];
+const animals=['쥐','소','호랑이','토끼','용','뱀','말','양','원숭이','닭','개','돼지'];
+const prompts=['이번 달 뿌리내리고 싶은 작은 습관은 무엇인가요?','지금 조금 더 유연하게 풀어 볼 일은 무엇인가요?','누구에게 따뜻한 응원 한마디를 건네고 싶나요?','오늘 오래 들여다보고 싶은 작은 장면은 무엇인가요?','지금 나에게 든든한 버팀목은 무엇인가요?','정성 들여 가꾸고 싶은 일 하나를 골라 볼까요?','복잡한 일에서 가장 먼저 정리할 한 가지는 무엇인가요?','손질하고 나면 더 빛날 작은 부분은 어디인가요?','새롭게 시도해 보고 싶은 길은 어디인가요?','조용히 귀를 기울이고 싶은 이야기는 무엇인가요?'];
+const referenceDate=Date.UTC(2025,7,23);
+function cycleIndex(iso){
+  if(!/^\d{4}-\d\d-\d\d$/.test(iso)||iso<'1900-01-01'||iso>'2099-12-31') return null;
+  const [year,month,day]=iso.split('-').map(Number);
+  const time=Date.UTC(year,month-1,day);
+  if(new Date(time).toISOString().slice(0,10)!==iso)return null;
+  const days=(time-referenceDate)/86400000;
+  return ((days%60)+60)%60;
+}
+const el=id=>document.getElementById(id);
+let selected=null;
+function show(index){
+  if(index===null)return;
+  selected=index;
+  const s=index%10,b=index%12;
+  el('han').textContent=stemHanja[s]+branchHanja[b];
+  el('number').textContent='육십갑자 '+(index+1)+'번째';
+  el('dayname').textContent=stems[s]+branches[b]+'일주';
+  el('elements').textContent='천간 '+stems[s]+'('+stemHanja[s]+')의 오행은 '+stemElements[s]+', 지지 '+branches[b]+'('+branchHanja[b]+')의 오행은 '+branchElements[b]+'입니다. 지지의 동물은 '+animals[b]+'입니다.';
+  el('question').textContent=prompts[s];el('feedback').textContent='';el('card').hidden=false;el('actions').hidden=false;
+}
+el('lookup').addEventListener('submit',event=>{event.preventDefault();show(cycleIndex(el('birth').value));});
+el('today').addEventListener('click',()=>{const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));show(cycleIndex(p.year+'-'+p.month+'-'+p.day));});
+el('share').addEventListener('click',async()=>{
+  const title=el('dayname').textContent+' · 일주서가';const live=['http:','https:'].includes(location.protocol);
+  const url=live?location.origin+location.pathname+'#card='+selected:null;
+  try{
+    if(navigator.share&&live){await navigator.share({title,text:title,url});return;}
+    await navigator.clipboard.writeText(url||title);el('feedback').textContent=live?'생년월일이 없는 카드 링크를 복사했습니다.':'카드 이름을 복사했습니다.';
+  }catch(error){if(error.name!=='AbortError')el('feedback').textContent=url||title;}
+});
+function openShared(){const match=/^#card=(\d{1,2})$/.exec(location.hash);if(match&&Number(match[1])<60)show(Number(match[1]));}
+openShared();window.addEventListener('hashchange',openShared);
+</script>
+</html>
