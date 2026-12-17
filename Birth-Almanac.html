@@ -4,14 +4,23 @@
 <meta name="description" content="Explore your four birth pillars using a Japanese or U.S. birthplace and the local clock on your birth record. Free, private, available in English and Japanese.">
 <style>
 :root{color-scheme:light;--ink:#142f2c;--muted:#475b54;--cream:#f7f5ed;--line:#c9cdc1;--rust:#97472f}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.58 system-ui,sans-serif}main{max-width:850px;margin:auto;padding:1rem clamp(1rem,4vw,2.6rem) 3rem}header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--ink);padding:.4rem 0 .8rem;font:600 1rem Georgia,serif}h1,h2,.symbol{font-family:Georgia,'Yu Mincho',serif}h1{font-size:clamp(2.5rem,7.2vw,4.7rem);line-height:1.08;letter-spacing:-.045em;margin:2.2rem 0 .8rem}h2{font-size:1.55rem;line-height:1.3}p{margin:.6rem 0 1rem}form{background:#fffdf8;border:1px solid var(--line);padding:clamp(1rem,3vw,1.7rem);margin:1.5rem 0}.fields{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}label{display:block;font-weight:650}select,input,button{font:inherit;color:inherit}input:not([type=checkbox]),select{width:100%;border:1px solid #87968d;background:white;border-radius:4px;padding:.55rem;min-height:44px}.check{margin:.8rem 0;font-weight:400}.check input{width:18px;height:18px;vertical-align:middle}button,.buy{border:0;border-radius:4px;padding:.65rem 1rem;font-weight:650;cursor:pointer;background:#194b40;color:white}.quiet{background:transparent;color:var(--ink);text-decoration:underline;padding:.4rem}.chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#173d34;color:#faf6e8;border-radius:4px}.pillar{padding:.95rem .3rem;text-align:center;border-right:1px solid #47665a}.pillar:last-child{border:0}.symbol{display:block;font-size:clamp(1.55rem,5vw,2.7rem);line-height:1.25;margin:.45rem 0}.detail,small{font-size:.9rem}.action{display:inline-block;margin:.4rem 0 .2rem}.buy{text-decoration:none}a{color:#175a4d}.shop,details{margin-top:1.6rem;border-top:1px solid var(--line);padding-top:1rem}#err{color:#8a3029}summary{cursor:pointer;font-weight:650}[hidden]{display:none!important}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--rust);outline-offset:2px}@media(max-width:520px){.chart{grid-template-columns:repeat(2,1fr)}.pillar{border:1px solid #47665a}.fields{grid-template-columns:1fr}}@media print{header,form,.shop,details,button,#err{display:none}main{padding:0}.chart{background:white;color:black;border:1px solid}.pillar{border-color:#888}h1{font-size:2rem}}
+.sheet-preview{margin:.6rem 0;padding:.65rem .9rem;border:1px solid var(--line);background:#fffdf8}
+.sheet-preview h3{margin:.8rem 0 .3rem}.sheet-preview p{margin:.4rem 0}
+html[lang="en"] .sheet-preview [lang="ja"],html[lang="ja"] .sheet-preview [lang="en"]{display:none}
 </style></head><body><main><header><strong>日柱書架 · Birth Almanac</strong><button type="button" id="language" class="quiet"></button></header>
 <h1 id="headline">Your birth, in four pillars</h1><p id="intro">Explore a Saju birth chart for a Japanese or U.S. birthplace using the local date and time. English and Japanese.</p>
 <form id="lookup"><div class="fields"><label><span id="dateLabel"></span><input id="dob" type="date" min="1900-01-01" max="2099-12-31" required></label><label><span id="placeLabel"></span><select id="zone"></select></label><label><span id="timeLabel"></span><input id="clock" type="time" required></label></div>
 <label class="check"><input id="unknown" type="checkbox"> <span id="unknownLabel"></span></label>
 <label id="foldBox" hidden><span id="foldLabel"></span><select id="fold"></select></label>
 <button id="submit"></button> <button type="button" id="sample" class="quiet"></button><p id="err" role="alert"></p><small id="privacy"></small></form>
-<section id="result" hidden aria-live="polite"><h2 id="resultTitle"></h2><div id="pillars" class="chart"></div><p id="boundary" class="detail"></p><p id="reading"></p><button type="button" id="printBtn" class="quiet"></button></section>
-<section class="shop"><h2 id="shopTitle"></h2><p id="shopInfo"></p><a class="action buy" id="buy" href="https://tricktableaudio.booth.pm/items/9391400"></a></section>
+<section id="result" hidden aria-live="polite"><h2 id="resultTitle"></h2><p id="exampleNote" hidden></p><div id="pillars" class="chart"></div><p id="boundary" class="detail"></p><p id="reading"></p><button type="button" id="printBtn" class="quiet"></button></section>
+<section class="shop"><h2 id="shopTitle"></h2><p id="shopInfo"></p>
+<details class="sheet-preview">
+  <summary><span lang="en">See a filled-in journal entry</span><span lang="ja">記入済みの見本を見る</span></summary>
+  <div lang="en"><h3>Year · Early influences</h3><p><b>己卯</b> · Sample chart for 7 January 2000, noon in Tokyo</p><p>Which tradition did you grow up with?</p><p><i>Example note</i> · Every New Year, my grandfather and I made rice cakes together.</p></div>
+  <div lang="ja"><h3>年柱 · 受け継いだもの</h3><p><b>己卯</b> · 2000年1月7日、東京生まれ、正午の命式例</p><p>幼い頃から身近にあった習慣を一つ。</p><p><i>記入例</i> · 毎年お正月に、祖父と一緒にお餅をつきました。</p></div>
+</details>
+<a class="action buy" id="buy" href="https://tricktableaudio.booth.pm/items/9391400"></a></section>
 <details><summary id="methodTitle"></summary><p id="method"></p><p><a href="https://eco.mtk.nao.ac.jp/koyomi/yoko/index.html">国立天文台 · Calendar tables</a> · <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine (MIT)</a></p></details></main>
 <!-- Solar-term table generated with Astronomy Engine.
 MIT License
@@ -132,6 +141,9 @@ function listOptions(select,options,selected) {
 function translate() {
   const s=strings[lang];
   document.documentElement.lang=lang;
+  byId('exampleNote').textContent=lang==='ja'
+    ? '架空の入力例です。2026年2月3日、ニューヨーク生まれ、出生時刻は不明。'
+    : 'Fictional example: February 3, 2026 in New York, birth time unknown.';
   for(const key of ['headline','intro','dateLabel','placeLabel','timeLabel','unknownLabel','foldLabel','submit','sample','privacy','resultTitle','printBtn','shopTitle','shopInfo','buy','methodTitle','method','language']) byId(key).textContent=s[key];
   listOptions(byId('zone'),[['',s.empty],...places.map(p=>[p[0],p[lang==='en'?1:2]])],byId('zone').value);
   listOptions(byId('fold'),[['0',s.first],['1',s.second]],byId('fold').value||'0');
@@ -149,12 +161,21 @@ function render(result) {
     cell.append(label,symbol,desc);return cell;
   });
   byId('pillars').replaceChildren(...cells);byId('result').hidden=false;
+  document.querySelectorAll('.journal-pair').forEach((field, index) => {
+    field.textContent = opts[index].join(' / ') || s.unknown;
+    field.hidden = false;
+  });
   byId('boundary').textContent=opts.some(v=>v.length>1)?s.amb:'';
   const element=Math.floor(result.stem/2);
   byId('reading').textContent=lang==='en'?s.reading+' '+s.elements[element]+'. '+s.reflect[element]:s.reading+'は「'+s.elements[element]+'」です。'+s.reflect[element];
 }
 function clearResult() {
   lastChart=null;byId('result').hidden=true;byId('err').textContent='';byId('foldBox').hidden=true;byId('fold').value='0';
+  byId('exampleNote').hidden=true;
+  document.querySelectorAll('.journal-pair').forEach(field => {
+    field.textContent = '';
+    field.hidden = true;
+  });
 }
 function calculate() {
   try {
@@ -171,6 +192,14 @@ byId('sample').onclick=()=>{clearResult();byId('dob').value='2000-01-07';byId('z
 byId('language').onclick=()=>{lang=lang==='en'?'ja':'en';translate()};
 byId('printBtn').onclick=()=>window.print();
 translate();
+if (new URLSearchParams(location.search).get('example')==='unknown-hour') {
+  byId('dob').value='2026-02-03';
+  byId('zone').value='America/New_York';
+  byId('unknown').checked=true;
+  byId('clock').disabled=true;
+  calculate();
+  byId('exampleNote').hidden=false;
+}
 
 </script>
 </body></html>
